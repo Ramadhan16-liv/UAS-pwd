@@ -1,0 +1,5 @@
+<?php
+require_once "../config/koneksi.php";require_once "../includes/functions.php";admin_login_required();
+if(isset($_GET["baca"])){$id=(int)$_GET["baca"];$s=mysqli_prepare($conn,"UPDATE pesan_kontak SET status='dibaca' WHERE id_pesan=?");mysqli_stmt_bind_param($s,"i",$id);mysqli_stmt_execute($s);header("Location: pesan-masuk.php");exit;}
+$result=mysqli_query($conn,"SELECT * FROM pesan_kontak ORDER BY dibuat_pada DESC");require "_header.php";?>
+<div class="admin-box"><h2>Pesan Masuk dari Visitor</h2><table class="admin-table"><tr><th>Pengirim</th><th>Pesan</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr><?php while($p=mysqli_fetch_assoc($result)): ?><tr><td><?= e($p["nama"]) ?><br><?= e($p["email"]) ?></td><td><?= nl2br(e($p["isi_pesan"])) ?></td><td><?= e($p["dibuat_pada"]) ?></td><td><?= e($p["status"]) ?></td><td><?php if($p["status"]==="baru"): ?><a class="admin-btn" href="pesan-masuk.php?baca=<?= (int)$p["id_pesan"] ?>">Tandai Dibaca</a><?php endif; ?></td></tr><?php endwhile; ?></table></div><?php require "_footer.php"; ?>
